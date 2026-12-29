@@ -71,3 +71,13 @@ Examples:
 - WSL 2 running Ubuntu
 - AWS EC2
 - Android Emulator
+
+## 6. Debugging
+**Debugging** is finding out why a program does something different from what you expected, then fixing it. 
+The finding is usually the hard part, and it's less about guessing and more about checking.
+
+1. Reproduce it: find an input that makes it go wrong every time.
+2. Predict what each value should be.
+3. Look at what it actually is, using printf or GDB.
+4. Narrow down to the first line where the two differ.
+5. Fix that cause, then run it again.
