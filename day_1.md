@@ -1,91 +1,5 @@
-# C, Day 1: Setup, Memory Basics and Pointers
+# C, Day 1: Memory Basics and Pointers
 
-*28–29 December 2026. Background: Python only.*
-
-## Contents
-
-1. [The big picture](#1-the-big-picture)
-2. [Setup on Windows](#2-setup-on-windows)
-3. [Problems I hit and how they were solved](#3-problems-i-hit-and-how-they-were-solved)
-4. [Concepts I asked about](#4-concepts-i-asked-about)
-5. [Compiling and running](#5-compiling-and-running)
-6. [Lesson code](#6-lesson-code)
-7. [C doubts, solved](#7-c-doubts-solved)
-8. [Recap](#8-recap)
-
----
-
-## 1. The big picture
-
-| Piece | What it is | Job |
-|---|---|---|
-| Windows | Host operating system | Runs everything |
-| WSL | Windows Subsystem for Linux | Lets Linux run inside Windows |
-| Ubuntu | A Linux distribution | The Linux system I installed |
-| GCC | Compiler | Turns C code into a program |
-| GDB | Debugger | Pauses a program to inspect it |
-| Valgrind | Memory checker | Finds memory mistakes |
-| VS Code | Editor | Where I write code |
-
-## 2. Setup on Windows
-
-In **Command Prompt run as administrator**:
-
-```bat
-dism /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
-dism /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
-```
-
-Restart, then check that both say `Enabled`:
-
-```bat
-dism /online /get-features /format:table | findstr /i "Subsystem VirtualMachine"
-```
-
-Install Ubuntu:
-
-```bat
-wsl --install -d Ubuntu --web-download
-```
-
-In Ubuntu, install the tools:
-
-```bash
-sudo apt update
-sudo apt install build-essential gdb valgrind
-gcc --version
-```
-
-For VS Code:
-
-1. Install VS Code on Windows.
-2. Install the **WSL** extension.
-3. In Ubuntu, run `mkdir -p ~/c`, `cd ~/c`, then `code .`
-4. In the window that says **WSL: Ubuntu**, install the **C/C++** extension.
-
-## 3. Problems I hit and how they were solved
-
-| Problem | Cause | Fix |
-|---|---|---|
-| Ubuntu showed only as a web search | Not installed yet | `wsl --install -d Ubuntu` |
-| "Reboot required" again and again | The WSL feature was `Disabled`; a Windows update was probably pending too | Update, enable both features, restart |
-| `dism ... findstr` printed nothing | Missing space in `"Subsystem VirtualMachine"` | Add the space |
-| `Unable to locate package build-essentital` | Typo | `build-essential` |
-| `cd: too many arguments` | Two commands typed on one line | Press Enter after each |
-| `goomar56.c: command not found` | Typed only a file name | `nano goomar56.c` |
-| `lesson1.c: No such file or directory` | Terminal was in the wrong folder | `cd ~/c/day_1` |
-| Only one line of output | File not saved | Ctrl+S, then compile again |
-| `input file is the same as output file` | Missing `&&` | `-o 0001 && ./0001` |
-
-**Debugging method:** read the exact message, stop repeating a fix that changes nothing, list what the thing depends on, and check each one. Change one thing at a time.
-
-## 4. Concepts I asked about
-
-- **Kernel:** the core of an operating system. It manages the CPU, memory and devices. Linux is a kernel.
-- **Distribution:** a complete OS built around the Linux kernel. Ubuntu is built on Debian.
-- **Virtual machine:** a computer made of software, running its own OS. The real computer's OS is the *host*, the one inside is the *guest*. (The Java and Python "virtual machines" are different: they only run programs.)
-- **Extension (plugin):** an add-on that gives an app extra features. **WSL** connects VS Code to Ubuntu. **C/C++** adds suggestions, error underlines and debug buttons. C can be written without it.
-- **`sudo apt install`:** `sudo` runs as administrator, `apt` installs software.
 
 | Command | Meaning |
 |---|---|
@@ -117,9 +31,9 @@ An **error** stops the build. A **warning** means it compiled but something look
 
 The output appears in the terminal (in VS Code, Ctrl+`).
 
-## 6. Lesson code
+## 1. Lesson code
 
-### Where things live in memory (`goomar56.c`)
+### Where things live in memory (`memo.c`)
 
 ```c
 #include <stdio.h>
