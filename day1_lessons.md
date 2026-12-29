@@ -52,6 +52,8 @@ int main(void) {
 | `0xefffa98` | `p` (`0x299b0`) | Stack |
 | `0xefffa9c` | `i` (123) | Stack |
 
+*These addresses are examples. Actual addresses depend on the program and compiler.*
+
 ---
 
 # Lesson 1: A variable is a box in memory
