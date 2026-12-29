@@ -2,8 +2,6 @@
 
 Memory is a long row of numbered bytes. A variable is a box made of some of those bytes. It has a **type**, a **size**, a **value** and an **address** (where it sits).
 
-Make a new file in your C folder, `lesson1.c`:
-
 ```c
 #include <stdio.h>
 
@@ -42,7 +40,7 @@ address: 0x7ffc0eded084
 
 ---
 
-## The blanks in `printf`
+### The blanks in `printf`
 
 `%d`, `%zu`, `%p` are blanks to be filled. In Python you write `f"value: {age}"`. C's `printf` needs a blank and what kind of thing goes in it:
 
@@ -54,7 +52,7 @@ address: 0x7ffc0eded084
 
 The values after the comma fill the blanks in order. `\n` means new line. Use the wrong blank and you get a warning, and possibly garbage output.
 
-## `&` gives the address
+### `&` gives the address
 
 The address comes from `&`, not from `(void *)`.
 
@@ -63,7 +61,7 @@ The address comes from `&`, not from `(void *)`.
 
 `(int *)&age` changes nothing: `&age` is already an `int *`. You'd see the address as usual. Strictly, the C standard wants a `void *` for `%p`, so `(void *)` is the correct habit, though on your machine both behave the same.
 
-## `return 0` and `&&`
+### `return 0` and `&&`
 
 `return 0` is your program's report to whoever ran it: 0 means success, anything else means something went wrong. That's why `&&` works: it runs `./lesson1` only if `gcc` reported 0.
 
