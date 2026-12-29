@@ -81,3 +81,34 @@ The finding is usually the hard part, and it's less about guessing and more abou
 3. Look at what it actually is, using printf or GDB.
 4. Narrow down to the first line where the two differ.
 5. Fix that cause, then run it again.
+
+## 7. Other commands
+| Command | Meaning |
+|---|---|
+| `ls` | list files |
+| `cd folder` | go into a folder |
+| `cd ~` | go home |
+| `mkdir -p name` | make a folder (the name is my choice, case-sensitive) |
+| `mv file folder/` | move a file |
+| `nano file.c` | edit a file (Ctrl+O, Enter saves; Ctrl+X exits) |
+| `code .` | open the current folder in VS Code |
+
+## 5. Compiling and running
+
+```bash
+gcc -g -Wall -Wextra 0001.c -o 0001 && ./0001
+```
+
+| Part | Meaning |
+|---|---|
+| `gcc` | run the compiler |
+| `-g` | keep debugging information |
+| `-Wall -Wextra` | turn on warnings |
+| `0001.c` | input file |
+| `-o 0001` | name of the program to create |
+| `&&` | run the next command only if this one succeeded |
+| `./0001` | run `0001` from this folder |
+
+An **error** stops the build. A **warning** means it compiled but something looks wrong.
+
+The output appears in the terminal (in VS Code, Ctrl+`).
