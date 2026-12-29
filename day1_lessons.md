@@ -82,7 +82,7 @@ That protects you from accidentally running an old program after a failed compil
 
 A byte is 8 bits. On your system, GCC gives an `int` 4 bytes (32 bits). C only guarantees at least 16 bits, so we use `sizeof` to ask instead of assuming.
 
-## Why such a big address?
+## Why that address?
 
 Memory is numbered byte by byte, and `age` occupies 4 bytes in a row. `%p` shows the number of the first one:
 
@@ -230,7 +230,7 @@ addr b: 0x7fffcd7f7ef0
 
 ---
 
-# Why do pointers matter?
+## Why do pointers matter?
 
 You could have swapped `a` and `b` without them. They become essential when **another function** needs to change your variables.
 
@@ -239,7 +239,8 @@ Predict what this prints before running it, as `0003.c`:
 ```c
 #include <stdio.h>
 
-void change(int n) {
+void change(int n) {    // `void` before `change` means it returns nothing.
+
     n = 100;
 }
 
@@ -251,31 +252,18 @@ int main(void) {
 }
 ```
 
-**Output:**
-
-```text
-a: 5
-```
-
-`void` before `change` means it returns nothing.
-
 `n` is changed from 5 to 100. `a` is unchanged.
 
-Yes, `n` existed separately. `change(a)` doesn't put `n` where `a` is. It creates a new box called `n` and copies `a`'s value into it. C always passes arguments this way.
+#### Doubt: How does calling a function exactly works?
 
 ```c
 change(a);    // really means: int n = a;  then run the function
 ```
 
-Just like this:
+Yes, `n` existed separately. `change(a)` doesn't put `n` where `a` is. It creates a new box called `n` and copies `a`'s value into it. C always passes arguments this way.
 
-```c
-int a = 5;
-int n = a;   // copy
-n = 100;     // a is still 5
-```
 
-## To change `a`
+## To change `a`:
 
 ```c
 #include <stdio.h>
@@ -355,21 +343,10 @@ What does it print, and why? Answer without running it.
 8 8
 ```
 
-## One banana, two monkeys
-
-Think of `a` as **one banana** with the number 5 written on it.
-
-- `int *p = &a;` Monkey `p` grabs the banana.
-- `int *q = p;` Monkey `q` grabs the **same** banana. No second banana appears.
-- `*q = 8;` Monkey `q` rubs out the 5 and writes 8.
-- `printf(...)` Monkey `p` looks at its banana and sees 8, because it's holding the one `q` just changed.
-
 ```text
   p  ──┐
        ├──►  a: [ 8 ]
   q  ──┘
 ```
 
-`p` and `q` are two separate variables (two monkeys), but they hold the same address (one banana). `int *q = p;` copies the **address**, not the value stored there.
-
-Compare that with `int n = a;`. That makes a **second banana**, so writing on `n` leaves `a` alone.
+---
