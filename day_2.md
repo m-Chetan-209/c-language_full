@@ -1,21 +1,8 @@
 # C Day 2: `if`, loops, `scanf` and arrays
 
-## Contents
-
-1. [More and fewer arguments in `printf`](#1-more-and-fewer-arguments-in-printf)
-2. [`if`](#2-if)
-3. [Input with `scanf`](#3-input-with-scanf)
-4. [`while`](#4-while)
-5. [Local variables](#5-local-variables)
-6. [Bug: segmentation fault](#6-bug-segmentation-fault)
-7. [Integer overflow](#7-integer-overflow)
-8. [Bug: infinite loop on letters](#8-bug-infinite-loop-on-letters)
-9. [`for` and `break`](#9-for-and-break)
-10. [Arrays](#10-arrays)
-
 ---
 
-## 1. More and fewer arguments in `printf`
+## More and fewer arguments in `printf`
 
 ```c
 printf("a = \n", a);   // no %d, but one argument
@@ -33,7 +20,7 @@ warning: too many arguments for format [-Wformat-extra-args]
 printf("a = %d\n");
 ```
 
-## 2. `if`
+## 1st topic: `if`
 
 It works as in Python, but the condition goes in parentheses, blocks use braces, and `elif` becomes `else if`.
 
@@ -49,9 +36,10 @@ if (x > 0) {
 
 One trap: `=` assigns, while `==` compares.
 
-**Exercise:** set `int guess` and `int secret` to any values, then print `too high`, `too low` or `correct`. This is the core of the guessing game.
+**Exercise:** set `int guess` and `int secret` to any values, then print `too high`, `too low` or `correct`. This is the core of the guessing game. 
+Covered below.
 
-## 3. Input with `scanf`
+## Input with `scanf`
 
 ```c
 int guess;
@@ -61,10 +49,11 @@ scanf("%d", &guess);
 
 `scanf` has to **write** into `guess`, so it needs the address. `printf` only needs to **read** the value, so a copy is enough. It is the same reason as in `swap`.
 
+## Example Code:
 ```c
 #include <stdio.h>
 
-int john(int secret, int guess){
+int check(int secret, int guess){
     if (secret == guess) {
         printf("correct guess!\n");
     } else if (secret < guess){
@@ -79,12 +68,12 @@ int main(void){
     int guess;
     printf("enter your guess: ");
     scanf("%d", &guess);
-    john(77, guess);
+    check(77, guess);
     return 0;
 }
 ```
 
-## 4. `while`
+## 2nd topic: `while` loop
 
 ```c
 int i = 0;
@@ -96,10 +85,10 @@ while (i < 3) {
 
 **Exercise:** make the game keep asking until the player guesses 57. Think about two things:
 
-- What condition keeps the loop going? (`!=` means "not equal")
+- What condition keeps the loop going?
 - Which lines need to be inside the loop?
 
-**Solution** (uses `john` from above):
+**Solution** (uses `check` from above):
 
 ```c
 int main(void){
@@ -107,13 +96,13 @@ int main(void){
     while (guess != 57) {
         printf("entr your guess: ");
         scanf("%d", &guess);
-        john(57, guess);
+        check(57, guess);
     }
     return 0;
 }
 ```
 
-## 5. Local variables
+### Doubt:
 
 `guess` in `main` and `guess` in `john` are two different variables. The one in `john` is a parameter, local to `john`, and starts out as a copy of what you pass in. The matching names mean nothing to C.
 
@@ -125,7 +114,7 @@ printf("%p\n", (void *)&guess);
 
 Variables declared inside a `while` are also local variables, on the stack. The difference is their **scope**: they exist only inside those braces.
 
-## 6. Bug: segmentation fault
+## Bug: segmentation fault
 
 **Faulty code:**
 
@@ -160,7 +149,7 @@ Segmentation fault         ./0002
 
 **Fix:** `scanf("%d", p);` or `scanf("%d", &guess);`
 
-## 7. Integer overflow
+## Integer overflow
 
 An `int` here is 4 bytes, so it only holds about -2.1 billion to +2.1 billion (the maximum is 2,147,483,647).
 
@@ -185,7 +174,7 @@ your num:-2090779937
 
 `234132421343` doesn't fit. Strictly, `scanf` gives **undefined behavior** here, but on this setup it kept only the lowest 4 bytes, which read as a negative number. That is why a huge guess says `too small`. Python integers grow as needed; C integers have a fixed size.
 
-## 8. Bug: infinite loop on letters
+## Bug: infinite loop on letters
 
 Typing a non-number into the code from section 7 gives this, until you press `Ctrl+C`:
 
@@ -207,22 +196,19 @@ entr your guess: too small
 **Fix:** `scanf` returns how many values it successfully read. Here `1` means success and `0` means the input wasn't a number.
 
 ```c
-int result = scanf("%d", &guess);
+if (result != 1){
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF); \\ To throw away the bad input up to the end of the line
+        printf("numbers only\n");
+}
 ```
 
-To throw away the bad input up to the end of the line:
-
-```c
-int c;
-while ((c = getchar()) != '\n' && c != EOF);
-```
-
-**Fixed program:**
+## Fixed program w/ `while` loop
 
 ```c
 #include <stdio.h>
 
-int john(int secret, int guess){
+int check(int secret, int guess){
     if (secret == guess) {
         printf("correct guess!\n");
     } else if (secret < guess){
@@ -244,14 +230,14 @@ int main(void){
             while ((c = getchar()) != '\n' && c != EOF);
             printf("numbers only\n");
         } else {
-            john(57, guess);
+            check(57, guess);
         }
     }
     return 0;
 }
 ```
 
-## 9. `for` and `break`
+## 3rd topic: `for` and `break`
 
 The start, condition and step go on one line. This is like Python's `for i in range(3)`.
 
@@ -272,56 +258,27 @@ for (int i = 0; i < 3; i++) {
 for (int i = 0; i < 5; i++) {
     printf("entr your guess: ");
     scanf("%d", &guess);
-    john(57, guess);
-    if (john == 0){         // bug
+    check(57, guess);
+    if (check == 0){         // bug
         break;
     }
 }
 ```
 
 ```text
-0003.c:20:18: warning: the comparison will always evaluate as 'false' for the address of 'john' will never be NULL [-Waddress]
+0003.c:20:18: warning: the comparison will always evaluate as 'false' for the address of 'check' will never be NULL [-Waddress]
 ```
 
-`john` without parentheses is the function's **address**, not the result of the call. To use what a function returns, save it:
+`check` without parentheses is the function's **address**, not the result of the call. 
+**To use what a function returns, save it:**
 
 ```c
-int r = john(57, guess);
-```
-
-`john` also returned `0` in every case, so it couldn't say whether the guess was right. It needs to return `1` when correct and `0` otherwise.
-
-### Faulty attempt: one variable for two questions
-
-`check` is the renamed `john`.
-
-```c
-scanf("%d", &guess);
 int r = check(57, guess);
-if (r != 1){                // bug
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-    printf("numbers only\n");
-}
-if (r == 1){
-    break;
-}
 ```
 
-```text
-Enter your guess: t
-too small
-numbers only
-```
+`check` also returned `0` in every case, so it couldn't say whether the guess was right. It needs to return `1` when correct and `0` otherwise.
 
-There are two different questions:
-
-- **Was it a number?** That is what `scanf` returns.
-- **Was the guess right?** That is what `check` returns.
-
-`if (r != 1)` tests the answer from `check`, and `check` has already run and printed `too small` before anything is tested.
-
-### Working program
+## Working program w/ `for` loop:
 
 ```c
 #include <stdio.h>
@@ -365,7 +322,7 @@ int main(void){
 }
 ```
 
-## 10. Arrays
+## 4th topic: Arrays
 
 An array is a fixed number of values of one type, side by side in memory.
 
@@ -378,14 +335,15 @@ Unlike a Python list, it can't grow, and C doesn't check whether your index is i
 
 **Exercise:** make `int guesses[5];`, store five numbers typed by the user using a `for` loop, then print them all with a second loop.
 
-**Predict:** what will `guesses[10]` print? It is past the end of the array, so this is **undefined behavior**: there is no guaranteed result.
+**Predict:** what will `guesses[10]` print? 
+- It is past the end of the array, so this is **undefined behavior**: there is no guaranteed result.
 
 ### First attempt
 
 ```c
 int a[5] = {};
 for (int i = 0; i < 5; i++){
-    int res = scanf("%d", &a);      // bug: should be &a[i]
+    int res = scanf("%d", &a);      // bug
     if (res != 1){
         int c;
         while ((c = getchar()) != '\n' && c != EOF);
@@ -412,25 +370,11 @@ int main(void){
 }
 ```
 
-`&a[i]` is right: each number goes into its own slot. But `i--` is missing, so typing `abc` moves on and leaves that slot as `0`.
+`&a[i]` is right: each number goes into its own slot. 
+But `i--` is missing, so typing `abc` moves on and leaves that slot as `0`.
 
-### Faulty print loop
 
-```c
-for (int i; i>5; i++){
-    printf(a[i], "\n");
-}
-```
-
-```text
-0004.c:15:17: error: passing argument 1 of 'printf' makes pointer from integer without a cast [-Wint-conversion]
-```
-
-- The first argument of `printf` must be a format string: `printf("%d\n", a[i]);`
-- `int i;` has no starting value.
-- `i>5` is false at the start for any sensible `i`. It should be `i<5`.
-
-### The `while` line
+### The `while` line as ensures integer value:
 
 ```c
 while ((c = getchar()) != '\n' && c != EOF);
@@ -467,14 +411,14 @@ int res = scanf("%d", &a[i]);
 //  ^ how many it got      ^ where the value goes
 ```
 
-| You type | `res` | `a[i]`    | `res != 1`           |
-|----------|-------|-----------|----------------------|
-| `37`     | 1     | 37        | false, accepted      |
-| `1`      | 1     | 1         | false, accepted      |
-| `999`    | 1     | 999       | false, accepted      |
-| `abcf`   | 0     | unchanged | true, "numbers only" |
+| You type | `res` | `a[i]`    |
+|----------|-------|-----------|
+| `37`     | 1     | 37        | 
+| `1`      | 1     | 1         |
+| `999`    | 1     | 999       |
+| `abcf`   | 0     | unchanged | 
 
-### Final program
+## Final fixed program:
 
 ```c
 #include <stdio.h>
