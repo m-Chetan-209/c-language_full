@@ -1,6 +1,6 @@
-# Memory map
+# C Day 1: Memory map, Variables basic, POINTERS and Swapping program.
 
-## Three types of data storage
+## Memory map: Types of data storage
 
 | Address | Memory area | What goes there |
 |---|---|---|
