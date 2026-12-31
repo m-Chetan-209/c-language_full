@@ -391,7 +391,7 @@ For `abc⏎` it reads and throws away `a`, `b`, `c`, then stops at the Enter.
 ### End of input problem. (`EOF`)
 
 Without the `EOF` check, `Ctrl+D` gives `res != 1`, so the program prints `Numbers only!!`, does `i--` and tries again. There is nothing left to read, so this repeats forever.
-Simply put: if I hand you 2 values and run away when I'm supposed to hand in 5, a problematic infinite loop is generated.
+**Simply put:** if I hand you 2 values and run away when I'm supposed to hand in 5, a problematic infinite loop is generated.
 ```
 Enter number 1: 10
 Enter number 2: Numbers only!!
@@ -407,9 +407,9 @@ Add this just above if (res != 1):
 ```c
 if (res == EOF) break;   // no more input, so stop asking
 ```
-
 Now the same input prints 10 0 0 0 0.
 The check must come **before** `if (res != 1)`, because `EOF` is also "not 1". With it, pressing `Ctrl+D` at the second prompt stops the asking, and four zeros are printed.
+
 ---
 
 ### What `scanf` returns:
