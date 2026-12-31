@@ -1,4 +1,4 @@
-# C Day 2: `if`, loops, `scanf` and arrays
+# C Day 2: `if`, loops: `while`, `for`; `scanf` and arrays
 
 ---
 
@@ -325,6 +325,7 @@ int main(void){
 ## 4th topic: Arrays
 
 An array is a fixed number of values of one type, side by side in memory.
+C has no built-in list. Arrays are fixed in size and don't track how many items you've used. For something that grows, you manage the memory yourself.
 
 ```c
 int a[5] = {10, 20, 30, 40, 50};
@@ -387,14 +388,6 @@ while ((c = getchar()) != '\n' && c != EOF);
 - `;` means the loop body is empty, since reading is the work.
 
 For `abc⏎` it reads and throws away `a`, `b`, `c`, then stops at the Enter.
-
-### Why `a` can live outside a function
-
-Declarations are allowed outside functions. Actions (loops, `if`, calling `printf`) must be inside one. A **global** array can be seen by every function, starts as all zeros, lasts for the whole program and isn't on the stack.
-
-### Does C have lists?
-
-C has no built-in list. Arrays are fixed in size and don't track how many items you've used. For something that grows, you manage the memory yourself.
 
 ### End of input (`EOF`)
 
