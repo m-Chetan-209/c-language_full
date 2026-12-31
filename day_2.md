@@ -104,7 +104,7 @@ int main(void){
 
 ### Doubt:
 
-`guess` in `main` and `guess` in `john` are two different variables. The one in `john` is a parameter, local to `john`, and starts out as a copy of what you pass in. The matching names mean nothing to C.
+`guess` in `main` and `guess` in `check` are two different variables. The one in `check` is a parameter, local to `check`, and starts out as a copy of what you pass in. The matching names mean nothing to C.
 
 Check it by adding this line in both functions:
 
