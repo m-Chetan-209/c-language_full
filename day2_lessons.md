@@ -399,18 +399,20 @@ Enter number 2: Numbers only!!
 Enter number 2: Numbers only!!
 ... (never stops, press Ctrl+C to kill it)
 ```
+
 #### **The Fix**
 
 Add this just above if (res != 1):
 
 ```c
-if (res == EOF) break;   // no more input, so stop asking```
-
+if (res == EOF) break;   // no more input, so stop asking
+```
 
 Now the same input prints 10 0 0 0 0.
 The check must come **before** `if (res != 1)`, because `EOF` is also "not 1". With it, pressing `Ctrl+D` at the second prompt stops the asking, and four zeros are printed.
+---
 
-### What `scanf` returns
+### What `scanf` returns:
 
 `res` isn't the number you typed. It is how many numbers `scanf` managed to read. The number itself goes into `a[i]`.
 
